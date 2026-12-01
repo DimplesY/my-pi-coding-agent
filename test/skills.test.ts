@@ -8,7 +8,7 @@ import { discoverSkills, normalizeFrontmatter, parseSkillDocument, SkillRegistry
 let root: string;
 
 before(async () => {
-	root = await mkdtemp(path.join(tmpdir(), "skill-agent-test-"));
+	root = await mkdtemp(path.join(tmpdir(), "my-pi-coding-agent-test-"));
 
 	await mkdir(path.join(root, "skills", "greeter", "references"), { recursive: true });
 	await writeFile(

@@ -3,7 +3,7 @@ name: changelog
 description: Turn git history into user-facing release notes or a changelog entry. Use when asked to write release notes, summarize changes since a tag or date, or prepare a changelog section for a release.
 license: MIT
 metadata:
-  author: skill-agent
+  author: my-pi-coding-agent
   version: "1.0"
 ---
 

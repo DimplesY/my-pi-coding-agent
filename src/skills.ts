@@ -96,7 +96,7 @@ export interface ParsedSkillDocument {
  */
 export function defaultSkillRoots(cwd: string): string[] {
 	const roots: string[] = [];
-	const configured = process.env.SKILL_AGENT_DIRS?.trim();
+	const configured = process.env.MY_PI_AGENT_DIRS?.trim();
 	if (configured) {
 		roots.push(...configured.split(path.delimiter).filter(Boolean));
 	}

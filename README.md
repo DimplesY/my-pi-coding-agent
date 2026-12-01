@@ -1,9 +1,11 @@
-# skill-agent
+# my-pi-coding-agent
 
 一个小巧、依赖极少的编码 agent，直接构建在
 [`@earendil-works/pi-ai`](https://www.npmjs.com/package/@earendil-works/pi-ai) 和
 [`@earendil-works/pi-agent-core`](https://www.npmjs.com/package/@earendil-works/pi-agent-core)
-之上。它从零实现了 [Agent Skills](https://agentskills.io/specification) 模式：
+之上。这是一个学习项目：不依赖 `@earendil-works/pi-coding-agent`，
+而是自己动手把它的核心能力（技能发现、系统提示词、工具、agent 主循环）重新实现一遍。
+目前已从零实现了 [Agent Skills](https://agentskills.io/specification) 模式：
 
 1. 发现技能目录，只把 `name` + `description` 读进系统提示词。
 2. 当任务与某个描述匹配时，让模型调用 `load_skill`。
@@ -76,12 +78,12 @@ pnpm dev \
 
 | 变量 | 用途 |
 | --- | --- |
-| `SKILL_AGENT_MODEL` | 默认模型（`provider/model-id`，或 `--base-url` 下的模型 id） |
-| `SKILL_AGENT_BASE_URL` | 默认的 OpenAI 兼容端点 |
-| `SKILL_AGENT_API_KEY` | 该端点的 API key |
-| `SKILL_AGENT_DIRS` | 额外的技能根目录，用 `:` 分隔 |
-| `SKILL_AGENT_THINKING` | 默认思考等级 |
-| `SKILL_AGENT_DEBUG_PROMPT=1` | 启动时打印生成的系统提示词 |
+| `MY_PI_AGENT_MODEL` | 默认模型（`provider/model-id`，或 `--base-url` 下的模型 id） |
+| `MY_PI_AGENT_BASE_URL` | 默认的 OpenAI 兼容端点 |
+| `MY_PI_AGENT_API_KEY` | 该端点的 API key |
+| `MY_PI_AGENT_DIRS` | 额外的技能根目录，用 `:` 分隔 |
+| `MY_PI_AGENT_THINKING` | 默认思考等级 |
+| `MY_PI_AGENT_DEBUG_PROMPT=1` | 启动时打印生成的系统提示词 |
 
 ## 技能
 

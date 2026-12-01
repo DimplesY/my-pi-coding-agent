@@ -17,7 +17,7 @@ import { SkillRegistry } from "../src/skills.js";
 let workspace: string;
 
 before(async () => {
-	workspace = await mkdtemp(path.join(tmpdir(), "skill-agent-e2e-"));
+	workspace = await mkdtemp(path.join(tmpdir(), "my-pi-coding-agent-e2e-"));
 	const skillDir = path.join(workspace, "skills", "greeter");
 	await mkdir(path.join(skillDir, "references"), { recursive: true });
 	await mkdir(path.join(skillDir, "scripts"), { recursive: true });

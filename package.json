@@ -1,11 +1,11 @@
 {
-  "name": "skill-agent",
+  "name": "my-pi-coding-agent",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A small coding agent built on pi-ai + pi-agent-core that discovers, loads, and executes Agent Skills on demand.",
+  "description": "A learning project: build a coding agent from scratch on pi-ai + pi-agent-core, reimplementing pi-coding-agent with Agent Skills support.",
   "bin": {
-    "skill-agent": "./dist/cli.js"
+    "my-pi-coding-agent": "./dist/cli.js"
   },
   "scripts": {
     "dev": "tsx src/cli.ts",

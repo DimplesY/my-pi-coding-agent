@@ -3,7 +3,7 @@ name: repo-tour
 description: Give a guided tour of a repository before making changes. Use when starting work in an unfamiliar codebase, when asked what a project does or how it is organized, or when you need to find the entry points, scripts, and recent changes.
 license: MIT
 metadata:
-  author: skill-agent
+  author: my-pi-coding-agent
   version: "1.0"
 ---
 

@@ -8,10 +8,10 @@ import { createSkillAgent } from "./agent.js";
 import { createDefaultModels, registerCustomEndpoint, resolveModel } from "./providers.js";
 import { SkillRegistry } from "./skills.js";
 
-const HELP = `skill-agent — a pi-ai + pi-agent-core agent that loads Agent Skills on demand
+const HELP = `my-pi-coding-agent — a pi-ai + pi-agent-core agent that loads Agent Skills on demand
 
 Usage:
-  skill-agent [options] [prompt]
+  my-pi-coding-agent [options] [prompt]
 
 Options:
   -s, --skills <dir>      Skill root to scan (repeatable). Replaces the default roots:
@@ -20,17 +20,17 @@ Options:
       --list-skills       Print discovered skills and exit
       --model <p/m>       Model as provider/model-id (default: first model with credentials)
       --base-url <url>    Register an OpenAI-compatible endpoint (provider "custom")
-      --api-key <key>     API key for --base-url (or SKILL_AGENT_API_KEY)
+      --api-key <key>     API key for --base-url (or MY_PI_AGENT_API_KEY)
       --thinking <level>  off | minimal | low | medium | high | xhigh | max
       --read-only         Disable write/edit/command/skill-script tools
       --cwd <dir>         Workspace directory (default: current directory)
   -h, --help              Show this help
 
 Environment:
-  SKILL_AGENT_DIRS        Extra skill roots (path-delimiter separated)
-  SKILL_AGENT_MODEL       Default model
-  SKILL_AGENT_BASE_URL    Default OpenAI-compatible endpoint
-  SKILL_AGENT_API_KEY     API key for that endpoint
+  MY_PI_AGENT_DIRS        Extra skill roots (path-delimiter separated)
+  MY_PI_AGENT_MODEL       Default model
+  MY_PI_AGENT_BASE_URL    Default OpenAI-compatible endpoint
+  MY_PI_AGENT_API_KEY     API key for that endpoint
   ANTHROPIC_API_KEY / OPENAI_API_KEY / ...  Built-in provider credentials
 
 Chat commands:
@@ -65,13 +65,13 @@ async function main(): Promise<void> {
 	}
 
 	const models = createDefaultModels();
-	const baseUrl = options.baseUrl ?? process.env.SKILL_AGENT_BASE_URL;
-	const modelSpec = options.model ?? process.env.SKILL_AGENT_MODEL;
+	const baseUrl = options.baseUrl ?? process.env.MY_PI_AGENT_BASE_URL;
+	const modelSpec = options.model ?? process.env.MY_PI_AGENT_MODEL;
 	const model = baseUrl
 		? registerCustomEndpoint(models, {
 				model: modelSpec ?? requireCustomModel(),
 				baseUrl,
-				apiKey: options.apiKey ?? process.env.SKILL_AGENT_API_KEY,
+				apiKey: options.apiKey ?? process.env.MY_PI_AGENT_API_KEY,
 			})
 		: await resolveModel(models, modelSpec);
 
@@ -103,10 +103,10 @@ async function main(): Promise<void> {
 	}
 
 	stdout.write(
-		`${style.bold("skill-agent")} · ${model.provider}/${model.id} · ${registry.modelVisibleSkills.length} skill(s)\n` +
+		`${style.bold("my-pi-coding-agent")} · ${model.provider}/${model.id} · ${registry.modelVisibleSkills.length} skill(s)\n` +
 			`${style.dim(`workspace: ${cwd}  ·  /skills for list, /help for commands`)}\n\n`,
 	);
-	if (process.env.SKILL_AGENT_DEBUG_PROMPT === "1") {
+	if (process.env.MY_PI_AGENT_DEBUG_PROMPT === "1") {
 		stdout.write(`${style.dim(systemPrompt)}\n\n`);
 	}
 
@@ -122,7 +122,7 @@ async function readStdin(): Promise<string> {
 }
 
 function requireCustomModel(): string {
-	throw new Error("--base-url requires --model (the model id served by that endpoint) or SKILL_AGENT_MODEL");
+	throw new Error("--base-url requires --model (the model id served by that endpoint) or MY_PI_AGENT_MODEL");
 }
 
 async function repl(agent: Agent, registry: SkillRegistry): Promise<void> {
@@ -349,7 +349,7 @@ function parseCliOptions(argv: string[]): CliOptions {
 		process.exit(0);
 	}
 
-	const thinking = parsed.values.thinking ?? process.env.SKILL_AGENT_THINKING;
+	const thinking = parsed.values.thinking ?? process.env.MY_PI_AGENT_THINKING;
 	const allowedThinking = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 	if (thinking !== undefined && !allowedThinking.includes(thinking)) {
 		throw new Error(`Invalid --thinking "${thinking}". Expected one of: ${allowedThinking.join(", ")}`);
