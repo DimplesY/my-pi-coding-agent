@@ -243,3 +243,4 @@ test/
   skills.test.ts
   agent.test.ts
 ```
+# pi-skill-agent
