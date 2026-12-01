@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Quick repository orientation. Run from the skill directory; the workspace
-# comes from SKILL_WORKSPACE (set by the run_skill_script tool).
+# 快速了解仓库结构。在技能目录下运行；工作区路径来自
+# SKILL_WORKSPACE（由 run_skill_script 工具设置）。
 set -euo pipefail
 
 root="${SKILL_WORKSPACE:-$(pwd)}"

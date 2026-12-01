@@ -35,7 +35,7 @@ before(async () => {
 		"---\nname: hidden\ndescription: Only for explicit /skill:hidden use.\ndisable-model-invocation: true\n---\n\nHidden steps.\n",
 	);
 
-	// Duplicate name in a nested root: first discovered wins.
+	// 嵌套根目录里的重名技能：先发现的胜出。
 	await mkdir(path.join(root, "extra", "greeter"), { recursive: true });
 	await writeFile(
 		path.join(root, "extra", "greeter", "SKILL.md"),
@@ -122,7 +122,7 @@ test("SkillRegistry lists only model-visible skills in the catalog", async () =>
 test("SkillRegistry.load is lazy, returns resources, and enforces disable-model-invocation", async () => {
 	const registry = await SkillRegistry.discover({ cwd: root, dirs: [path.join(root, "skills")] });
 
-	// Discovery never loads the instruction body into the catalog.
+	// 发现阶段绝不会把指令正文读进目录。
 	assert.equal(registry.cached("greeter"), undefined);
 
 	const loaded = await registry.load("greeter");

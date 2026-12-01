@@ -6,15 +6,15 @@ import type { SkillRegistry } from "./skills.js";
 import { createSkillTools } from "./tools.js";
 
 export interface CreateSkillAgentOptions {
-	/** Workspace for the file and command tools. */
+	/** 文件与命令工具使用的工作区。 */
 	workspace: string;
 	skills: SkillRegistry;
-	/** A `Models` collection from pi-ai; only `streamSimple` is used. */
+	/** 来自 pi-ai 的 `Models` 集合；这里只用到 `streamSimple`。 */
 	models: Pick<Models, "streamSimple">;
 	model: Model<Api>;
 	thinkingLevel?: ThinkingLevel;
 	readOnly?: boolean;
-	/** Extra instructions appended to the generated system prompt. */
+	/** 追加到生成系统提示词末尾的额外指令。 */
 	extraInstructions?: string;
 	sessionId?: string;
 	onEvent?: (event: AgentEvent) => void;
@@ -22,14 +22,14 @@ export interface CreateSkillAgentOptions {
 
 export interface SkillAgent {
 	agent: Agent;
-	/** Generated system prompt (useful for debugging / logs). */
+	/** 生成的系统提示词（便于调试 / 记录日志）。 */
 	systemPrompt: string;
 	tools: AgentTool<any>[];
 }
 
 /**
- * Build a pi-agent-core Agent wired to pi-ai's `Models.streamSimple`, with a
- * skill catalog in the system prompt and skill tools for lazy loading.
+ * 构建一个 pi-agent-core Agent，接上 pi-ai 的 `Models.streamSimple`，
+ * 并在系统提示词里放入技能目录，同时配上用于懒加载的技能工具。
  */
 export function createSkillAgent(options: CreateSkillAgentOptions): SkillAgent {
 	const workspace = path.resolve(options.workspace);
@@ -52,7 +52,7 @@ export function createSkillAgent(options: CreateSkillAgentOptions): SkillAgent {
 			thinkingLevel: options.thinkingLevel ?? "off",
 			tools,
 		},
-		// StreamFn contract: the agent passes a normalized transcript.
+		// StreamFn 约定：agent 传入的是已归一化的会话记录。
 		streamFn: (model, context, streamOptions) => options.models.streamSimple(model, context, streamOptions),
 		sessionId: options.sessionId ?? randomUUID(),
 		toolExecution: "sequential",

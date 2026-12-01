@@ -14,7 +14,7 @@ const MAX_TIMEOUT_MS = 10 * 60_000;
 export interface ToolContext {
 	workspace: string;
 	skills: SkillRegistry;
-	/** Omit write/edit/command tools and refuse script execution. */
+	/** 省略 write/edit/command 工具，并拒绝执行脚本。 */
 	readOnly?: boolean;
 }
 
@@ -43,7 +43,7 @@ export function createSkillTools(context: ToolContext): AgentTool<any>[] {
 }
 
 // ---------------------------------------------------------------------------
-// Skill tools (the dynamic loading / execution path)
+// 技能工具（动态加载 / 执行路径）
 // ---------------------------------------------------------------------------
 
 const loadSkillParameters = obj({
@@ -154,7 +154,7 @@ function createRunSkillScriptTool(context: ToolContext): AgentTool<typeof runSki
 }
 
 // ---------------------------------------------------------------------------
-// Workspace tools
+// 工作区工具
 // ---------------------------------------------------------------------------
 
 const readFileParameters = obj({
@@ -307,7 +307,7 @@ function createRunCommandTool(workspace: string): AgentTool<typeof runCommandPar
 }
 
 // ---------------------------------------------------------------------------
-// Helpers
+// 辅助函数
 // ---------------------------------------------------------------------------
 
 function getSkill(context: ToolContext, name: string): Skill {
@@ -429,7 +429,7 @@ function runProcess(options: RunProcessOptions): Promise<ProcessResult> {
 					process.kill(-child.pid, "SIGKILL");
 					return;
 				} catch {
-					// Fall back to killing the shell itself.
+					// 退回为直接杀掉 shell 本身。
 				}
 			}
 			child.kill("SIGKILL");

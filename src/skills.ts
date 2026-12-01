@@ -5,11 +5,11 @@ import * as path from "node:path";
 import { parse as parseYaml } from "yaml";
 
 /**
- * Agent Skills (https://agentskills.io/specification) discovery and lazy loading.
+ * Agent Skills（https://agentskills.io/specification）的发现与懒加载。
  *
- * Discovery only reads the YAML frontmatter so the model sees a compact catalog
- * (name + description). The instruction body is read again on demand by
- * {@link SkillRegistry.load}, which is the "dynamic" part of the loader.
+ * 发现阶段只读取 YAML frontmatter，让模型只看到一份紧凑目录（name + description）。
+ * 指令正文由 {@link SkillRegistry.load} 在需要时重新读取，这就是加载器的
+ * “动态”部分。
  */
 
 export const SKILL_FILE = "SKILL.md";
@@ -42,26 +42,26 @@ export interface SkillFrontmatter {
 	metadata?: Record<string, unknown>;
 	allowedTools?: string[];
 	disableModelInvocation: boolean;
-	/** Extra frontmatter fields are preserved for callers. */
+	/** 额外的 frontmatter 字段会原样保留，供调用方使用。 */
 	[key: string]: unknown;
 }
 
 export interface Skill {
 	name: string;
 	description: string;
-	/** Absolute path to SKILL.md. */
+	/** SKILL.md 的绝对路径。 */
 	filePath: string;
-	/** Absolute path to the skill directory. */
+	/** 技能目录的绝对路径。 */
 	baseDir: string;
-	/** The root directory the skill was discovered under. */
+	/** 发现该技能时所处的根目录。 */
 	sourceRoot: string;
 	frontmatter: SkillFrontmatter;
 }
 
 export interface LoadedSkill extends Skill {
-	/** Markdown instructions without the frontmatter block. */
+	/** 不含 frontmatter 块的 Markdown 指令正文。 */
 	body: string;
-	/** Bundled files, relative to the skill directory, `/`-separated. */
+	/** 随技能附带的文件，相对于技能目录，统一用 `/` 分隔。 */
 	resources: string[];
 }
 
@@ -74,13 +74,13 @@ export interface SkillDiagnostic {
 export interface DiscoveredSkills {
 	skills: Skill[];
 	diagnostics: SkillDiagnostic[];
-	/** Existing directories that were scanned. */
+	/** 实际扫描过的已存在目录。 */
 	roots: string[];
 }
 
 export interface DiscoverOptions {
 	cwd: string;
-	/** Additional or replacement skill roots. Relative paths resolve against `cwd`. */
+	/** 额外或替换用的技能根目录；相对路径按 `cwd` 解析。 */
 	dirs?: string[];
 	maxDepth?: number;
 }
@@ -91,8 +91,8 @@ export interface ParsedSkillDocument {
 }
 
 /**
- * Roots scanned by default: project-local first, then user-level. Explicit
- * `--skills` directories replace this list.
+ * 默认扫描的根目录：先项目内，后用户级。显式传入的 `--skills` 目录会
+ * 替换整个列表。
  */
 export function defaultSkillRoots(cwd: string): string[] {
 	const roots: string[] = [];
@@ -238,14 +238,14 @@ export async function discoverSkills(options: DiscoverOptions): Promise<Discover
 
 		if (entries.some((entry) => entry.isFile() && entry.name === SKILL_FILE)) {
 			await addSkill(directory, root);
-			return; // A skill directory does not contain nested skills.
+			return; // 技能目录下不会再嵌套技能。
 		}
 
 		for (const entry of entries) {
 			if (!entry.isDirectory() || SKIP_DIRECTORIES.has(entry.name)) {
 				continue;
 			}
-			// Hidden directories are not part of a skill tree; roots may be hidden themselves.
+			// 隐藏目录不属于技能树；根目录自身可能是隐藏的。
 			if (entry.name.startsWith(".")) {
 				continue;
 			}
@@ -286,7 +286,7 @@ export async function discoverSkills(options: DiscoverOptions): Promise<Discover
 	}
 }
 
-/** In-memory view over discovered skills with lazy body loading and caching. */
+/** 发现结果的内存视图，正文懒加载并带缓存。 */
 export class SkillRegistry {
 	readonly skills: Skill[];
 	readonly diagnostics: SkillDiagnostic[];
@@ -312,12 +312,12 @@ export class SkillRegistry {
 		return this.skills.map((skill) => skill.name);
 	}
 
-	/** Skills the model may auto-invoke (disable-model-invocation hides one). */
+	/** 模型可以自动调用的技能（disable-model-invocation 会隐藏某个技能）。 */
 	get modelVisibleSkills(): Skill[] {
 		return this.skills.filter((skill) => !skill.frontmatter.disableModelInvocation);
 	}
 
-	/** `<available_skills>` catalog injected into the system prompt. */
+	/** 注入系统提示词的 `<available_skills>` 目录。 */
 	catalogPrompt(): string {
 		const visible = this.modelVisibleSkills;
 		if (visible.length === 0) {
@@ -334,10 +334,10 @@ export class SkillRegistry {
 	}
 
 	/**
-	 * Load full instructions and the bundled file list.
+	 * 加载完整指令和随附文件列表。
 	 *
-	 * @param force load even when the skill sets `disable-model-invocation`
-	 * (used by the `/skill:<name>` command).
+	 * @param force 即使技能设置了 `disable-model-invocation` 也强制加载
+	 * （`/skill:<name>` 命令会用到）。
 	 */
 	async load(name: string, options: { force?: boolean } = {}): Promise<LoadedSkill> {
 		const skill = this.get(name);
@@ -368,7 +368,7 @@ export class SkillRegistry {
 		return loaded;
 	}
 
-	/** Last successfully loaded body, if any (does not read from disk). */
+	/** 最近一次成功加载的正文（不会读磁盘）。 */
 	cached(name: string): LoadedSkill | undefined {
 		return this.#cache.get(name);
 	}

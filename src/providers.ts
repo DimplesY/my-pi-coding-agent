@@ -12,13 +12,13 @@ export interface CustomEndpointOptions {
 	model: string;
 	baseUrl: string;
 	apiKey?: string;
-	/** Defaults to the model id. */
+	/** 默认取模型 id。 */
 	name?: string;
 }
 
 /**
- * Register an OpenAI-compatible endpoint (Ollama, vLLM, LM Studio, a proxy…)
- * as provider `custom`, then return its model.
+ * 把一个 OpenAI 兼容端点（Ollama、vLLM、LM Studio、代理……）注册为
+ * provider `custom`，然后返回它的模型。
  */
 export function registerCustomEndpoint(models: MutableModels, options: CustomEndpointOptions): Model<"openai-completions"> {
 	const modelId = options.model;
@@ -62,7 +62,7 @@ export function createDefaultModels(): MutableModels {
 	return builtinModels();
 }
 
-/** Resolve `provider/model-id`, or pick the first model with configured auth. */
+/** 解析 `provider/model-id`，或者挑第一个已配置凭据的模型。 */
 export async function resolveModel(models: Models, spec: string | undefined): Promise<Model<Api>> {
 	if (spec) {
 		const separator = spec.indexOf("/");

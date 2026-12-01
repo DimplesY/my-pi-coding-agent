@@ -189,7 +189,7 @@ async function repl(agent: Agent, registry: SkillRegistry): Promise<void> {
 }
 
 async function sendPrompt(agent: Agent, registry: SkillRegistry, prompt: string): Promise<void> {
-	// A /skill:name input is also accepted in one-shot and piped mode.
+	// 一次性模式和管道模式也接受 /skill:name 输入。
 	const forced = /^\/skill:([a-z0-9]+(?:-[a-z0-9]+)*)(?:\s+([\s\S]*))?$/.exec(prompt.trim());
 	let text = prompt;
 	if (forced) {

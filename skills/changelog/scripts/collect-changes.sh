@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Collect commits for release notes. Usage: collect-changes.sh [range]
-# Runs from the skill directory; the repository is SKILL_WORKSPACE.
+# 收集用于发布说明的提交。用法：collect-changes.sh [range]
+# 在技能目录下运行；仓库路径来自 SKILL_WORKSPACE。
 set -euo pipefail
 
 root="${SKILL_WORKSPACE:-$(pwd)}"

@@ -78,7 +78,7 @@ test("agent loads a skill on demand, reads a reference, and runs a bundled scrip
 		onEvent: (event) => events.push(event),
 	});
 
-	// Progressive disclosure: catalog in the prompt, instructions not.
+	// 渐进式披露：目录进提示词，指令正文不进。
 	assert.match(systemPrompt, /Greet people politely/);
 	assert.match(systemPrompt, /<skill name="greeter"/);
 	assert.doesNotMatch(systemPrompt, /Warm, short/);
